@@ -1,0 +1,26 @@
+{
+  "name": "semifinal-project-101",
+  "version": "1.0.0",
+  "description": "tg-bot",
+  "homepage": "https://github.com/nazirboyev/semifinal-project-101#readme",
+  "bugs": {
+    "url": "https://github.com/nazirboyev/semifinal-project-101/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nazirboyev/semifinal-project-101.git"
+  },
+  "license": "ISC",
+  "author": "Xudoshkur",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
