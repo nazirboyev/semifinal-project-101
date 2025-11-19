@@ -33,12 +33,12 @@ bot.on("message", (msg) => {
       `
     👋 Assalomu alaykum, ${firstName}!
 
-📚 100x o‘quv markazining rasmiy botiga xush kelibsiz!
+📚 11 son maktab 10-v sinfning rasmiy botiga xush kelibsiz!
 
 Bu bot orqali siz:
-• Kurslarimiz haqida batafsil ma’lumot olasiz  
-• Kurslarga onlayn ro‘yxatdan o‘tishingiz mumkin  
-• Jadval va to‘lovlar haqida ma’lumot olasiz  
+• Fanlarimiz haqida batafsil ma’lumot olasiz  
+• Sinfga onlayn ro‘yxatdan o‘tishingiz mumkin  
+• Sinfga qanday qoshilish haqida malumot olasiz
 
 Quyidagi menyudan kerakli bo‘limni tanlang 👇
 
@@ -46,41 +46,43 @@ Quyidagi menyudan kerakli bo‘limni tanlang 👇
       {
         reply_markup: {
           keyboard: [
-            [{ text: "📚 Kurslar" }, { text: "✍️ Ro‘yxatdan o‘tish" }],
-            [{ text: "ℹ️ Markaz haqida" }, { text: "💬 Fikr bildirish" }],
+            [{ text: "📚 Fanlar" }, { text: "✍️ Qo'shilish" }],
+            [{ text: "ℹ️ Maktab haqida" }, { text: "💬 Fikr bildirish" }],
             [{ text: "❓ Yordam" }],
           ],
           resize_keyboard: true,
         },
       }
     );
-  } else if (text == "📚 Kurslar") {
+  } else if (text == "📚 Fanlar") {
     bot.sendMessage(
       chatId,
-      `🎓 Bizning o‘quv markazimizda quyidagi kurslar mavjud:
+      `🎓 Bizning maktabimizda quyidagi fanlar mavjud:
 
 1️⃣ Ingliz tili  
 2️⃣ Rus tili  
 3️⃣ Matematika  
-4️⃣ Dasturlash (Python, Web)  
-5️⃣ Grafik dizayn  
+4️⃣ Informatika 
+5️⃣ Uzbek tili
 
-👇 Quyidagi kurslardan birini tanlang va batafsil ma’lumot oling:
+👇 Quyidagi fanlardan birini tanlang va batafsil ma’lumot oling:
       `,
       {
         reply_markup: {
           inline_keyboard: [
             [{ text: "🇬🇧 Ingliz tili", callback_data: "course_english" }],
-            [{ text: "🇬🇧 Ingliz tili", callback_data: "course_english" }],
-            [{ text: "🇬🇧 Ingliz tili", callback_data: "course_english" }],
+            [{ text: "🇷🇺 Rustili tili", callback_data: "course_russia" }],
+            [{ text: "➕ matematika", callback_data: "course_math" }],
+            [{ text: "🖥 Infarmatika", callback_data: "course_informatics" }],
+            [{ text: "🇺🇿 Ona tili", callback_data: "course_uzbek" }],
           ],
         },
       }
     );
-  } else if (text == "ℹ️ Markaz haqida") {
-    bot.sendMessage(chatId, "📍 Bizning o‘quv markaz joylashuvi:");
-    bot.sendLocation(chatId, 41.3781989, 60.3694056);
-  } else if (text == "✍️ Ro‘yxatdan o‘tish") {
+  } else if (text == "ℹ️ Maktab haqida") {
+    bot.sendMessage(chatId, "📍 Bizning maktab joylashuvi:");
+    bot.sendLocation(chatId, 41.4009198, 60.3409704);
+  } else if (text == "✍️ Qo'shilish") {
     const userExists = usersData.some((user) => user.chatId === chatId);
 
     console.log("bormi: ", userExists);
@@ -105,7 +107,7 @@ Quyidagi menyudan kerakli bo‘limni tanlang 👇
       }
     });
 
-    bot.sendMessage(chatId, `Tabriklaymiz, siz ro'yhatdan o'tdingiz! ✅`);
+    bot.sendMessage(chatId, `Tabriklaymiz, siz bizning sinfga qo'shildingiz! ✅`);
 
     console.log(usersData);
   } else {
