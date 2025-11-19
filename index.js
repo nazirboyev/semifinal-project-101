@@ -125,9 +125,133 @@ Iltimos, quyidagi tugmani bosing 👇
           keyboard: [[{ text: `Asosiy menyuga qaytish` }]],
           resize_keyboard: true,
         },
-      }
+      },
     );
   }
 });
+bot.on("callback_query", (query) => {
+  const chatId = query.message.chat.id;
+  const data = query.data;
+
+  const names = {
+    course_english: "Ingliz tili",
+    course_russia: "Rus tili",
+    course_math: "Matematika",
+    course_informatics: "Informatika",
+    course_uzbek: "Ona tili",
+  };
+
+  const info = {
+    course_english: `
+🇬🇧 *Ingliz tili*
+
+📘 Grammatikaga asoslangan darslar  
+🗣 Speaking – muloqot qilish  
+🎧 Listening – eshitib tushunish  
+✍️ Writing – yozish ko‘nikmalari
+
+📅 *Dars vaqti:*  
+— Seshanba, Chorshanba, –
+
+👨‍🏫 *O‘qituvchi:*  
+sultonposhsho Ustoz – 10 yillik tajriba
+
+🎥 Video dars:  
+https://youtu.be/z2aFIAcTOCw
+    `,
+
+    course_russia: `
+🇷🇺 *Rus tili*
+
+📚 O‘qish, yozish, nutq o‘stirish  
+🔤 Grammatikani mustahkamlash  
+🎭 Dialoglar orqali mashq
+
+📅 *Dars vaqti:*  
+— Payshanba, Juma – 
+
+👩‍🏫 *O‘qituvchi:*  
+Nasiba Azadvna– yuqori toifali ustoz
+
+🎥 Video dars:  
+https://youtu.be/QzDE3HXu2Js
+    `,
+
+    course_math: `
+➕ *Matematika*
+
+📘 Algebra – tenglamalar, funksiyalar  
+📐 Geometriya – shakllar, masalalar  
+🧠 Mantiqiy fikrlashni rivojlantirish
+
+📅 *Dars vaqti:*  
+— Dushanba, Seshanba, Chorshanba, Payshanba, Juma, Shanba–
+
+👨‍🏫 *O‘qituvchi:*  
+Odini bilimman – tajribasi nomalum
+
+🎥 Video dars:  
+https://youtu.be/XIOLqoPHCJ4
+    `,
+
+    course_informatics: `
+🖥 *Informatika*
+
+⌨️ Kompyuter savodxonligi  
+💻 Word, Excel, PowerPoint  
+👨‍💻 Dasturlash asoslari (Python)
+
+📅 *Dars vaqti:*  
+— Seshanba, Juma –
+
+👨‍🏫 *O‘qituvchi:*  
+Karimova Moxira– Sinf rahbarimiz
+
+🎥 Video dars:  
+https://youtu.be/kqtD5dpn9C8
+    `,
+
+    course_uzbek: `
+🇺🇿 *Ona tili*
+
+📖 Grammatikani chuqur o‘rganish  
+✍️ Insho yozish qoidalari  
+📝 Matn tahlili va nutq madaniyati
+
+📅 *Dars vaqti:*  
+— Chorshanba, Payshanba – 12:00
+
+👩‍🏫 *O‘qituvchi:*  
+Manzura opa – Tajribasi nomalum
+
+🎥 Video dars:  
+https://youtu.be/jwPHq5JxT8E
+    `,
+  };
+
+  const images = {
+    course_english: "https://i.ibb.co/9pQmZdp/english.jpg",
+    course_russia: "https://i.ibb.co/94Qjqxp/russian.jpg",
+    course_math: "https://i.ibb.co/g4Fm2ch/math.jpg",
+    course_informatics: "https://i.ibb.co/YXpzLY3/it.jpg",
+    course_uzbek: "https://i.ibb.co/4f9LtyX/uzbek.jpg",
+  };
+
+  if (names[data]) {
+    bot.sendMessage(chatId, `📘 Siz *${names[data]}* fanini tanladingiz!`, {
+      parse_mode: "Markdown",
+    });
+
+    bot.sendPhoto(chatId, images[data]);
+
+    bot.sendMessage(chatId, info[data], {
+      parse_mode: "Markdown",
+      disable_web_page_preview: false,
+    });
+  }
+
+  bot.answerCallbackQuery(query.id);
+});
+
 
 console.log("Bot ishga tushdi...");
