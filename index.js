@@ -1,21 +1,23 @@
-const TelegramBot = require("node-telegram-bot-api");
-const { config } = require("dotenv");
+import TelegramBot from "node-telegram-bot-api";
+import { config } from "dotenv";
+import mongoose from "mongoose";
 config();
 
 const TOKEN = process.env.BOT_TOKEN;
 const bot = new TelegramBot(TOKEN, { polling: true });
 
 let usersData = [
-  { chatId: 7720590409, firstName: "𝓪𝓶𝓪𝓷𝓰𝓪𝓵𝓭𝓲𝓮𝓿", admin: true },
-  { chatId: 6480933576, firstName: "•𝓘𝓼𝓵𝓸𝓶𝓫𝓮𝓴•", admin: true },
-  { chatId: 7382570505, firstName: "عبدشاريبوف", admin: true },
   { chatId: 2143181285, firstName: "Назирбоев", admin: true },
-  { chatId: 7869204457, firstName: "Sunnatbek", admin: true },
-  { chatId: 1904019441, firstName: "Bakhtiyarov", admin: true },
-  { chatId: 6052548847, firstName: "Alisher🫀", admin: true },
-  { chatId: 7174492240, firstName: "_jasurbekvnaa.__", admin: true },
-  { chatId: 875072364, firstName: "Abbosbek", admin: true },
 ];
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then( () => { console.log(`Db is connected successfully...`);
+  })
+  .then( () => { console.log(`Congratulations!`);
+  })
+  .catch( () => {
+  console.log(`Error: db is not connected..!!`);
+  });
 
 bot.on("message", (msg) => {
   const chatId = msg.chat.id;
@@ -107,7 +109,7 @@ Dushanba – Shanba
 Hushnud Salayev — 20 yillik tajriba
 
 🎥 *Maktab haqida video:*  
-https://youtu.be/1QCY2dH1tpc
+https://www.instagram.com/reel/C7WbW7ZIh1K/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==
 
 ☎️ *Aloqa:*  
 +998 88 857 18 14
@@ -229,7 +231,7 @@ bot.on("callback_query", (query) => {
 Sultonposhsho Ustoz – 10 yillik tajriba
 
 🎥 Video dars:  
-https://youtu.be/z2aFIAcTOCw
+https://.youtu.be/z2aFIAcTOCw
     `,
     course_russia: `
 🇷🇺 *Rus tili*
@@ -245,7 +247,7 @@ https://youtu.be/z2aFIAcTOCw
 Nasiba Azadvna – yuqori toifali ustoz
 
 🎥 Video dars:  
-https://youtu.be/QzDE3HXu2Js
+https://.youtu.be/QzDE3HXu2Js
     `,
     course_math: `
 ➕ *Matematika*
@@ -261,7 +263,7 @@ https://youtu.be/QzDE3HXu2Js
 Odini bilimman – tajribasi nomalum
 
 🎥 Video dars:  
-https://youtu.be/XIOLqoPHCJ4
+https://.youtu.be/XIOLqoPHCJ4
     `,
     course_informatics: `
 🖥 *Informatika*
@@ -277,7 +279,7 @@ https://youtu.be/XIOLqoPHCJ4
 Karimova Moxira – Sinf rahbarimiz
 
 🎥 Video dars:  
-https://youtu.be/kqtD5dpn9C8
+https://.youtu.be/kqtD5dpn9C8
     `,
     course_uzbek: `
 🇺🇿 *Ona tili*
@@ -293,16 +295,16 @@ https://youtu.be/kqtD5dpn9C8
 Manzura opa – Tajribasi 1 toifali
 
 🎥 Video dars:  
-https://youtu.be/jwPHq5JxT8E
+https://.youtu.be/jwPHq5JxT8E
     `,
   };
 
   const images = {
-    course_english: "https://i.ibb.co/9pQmZdp/english.jpg",
-    course_russia: "https://i.ibb.co/94Qjqxp/russian.jpg",
-    course_math: "https://i.ibb.co/g4Fm2ch/math.jpg",
-    course_informatics: "https://i.ibb.co/YXpzLY3/it.jpg",
-    course_uzbek: "https://i.ibb.co/4f9LtyX/uzbek.jpg",
+    course_english: "https://.i.ibb.co/9pQmZdp/english.jpg",
+    course_russia: "https://.i.ibb.co/94Qjqxp/russian.jpg",
+    course_math: "https://.i.ibb.co/g4Fm2ch/math.jpg",
+    course_informatics: "https://.i.ibb.co/YXpzLY3/it.jpg",
+    course_uzbek: "https://.i.ibb.co/4f9LtyX/uzbek.jpg",
   };
 
   if (names[data]) {
