@@ -1,6 +1,7 @@
 import TelegramBot from "node-telegram-bot-api";
 import { config } from "dotenv";
 import mongoose from "mongoose";
+import User from './models/User.js';
 config();
 
 const TOKEN = process.env.BOT_TOKEN;
@@ -165,43 +166,53 @@ Agar boshqa savolingiz bo'lsa, bemalol yozing, biz javob beramiz! ✅
     }
   );
  
- } else {
-    const currentUser = usersData.find(u => u.chatId === chatId);
+  } else if (text == "/users") {
+    async function onUsers(chatId) {
+  console.log(`onUsers...`);
 
-    if (currentUser && currentUser.writingFeedback) {
-      usersData.forEach((user) => {
-        if (user.admin) {
-          bot.sendMessage(
-            user.chatId,
-            `📩 *Yangi fikr!* \n\n👤 Yuboruvchi: ${firstName}\n🆔 chatId: ${chatId}\n\n💬 Fikr:\n${text}`,
-            {
-              parse_mode: "Markdown",
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: "Javob berish", callback_data: `reply_${chatId}` }]
-                ]
-              }
+  const userSoni = await User.countDocuments();
+
+  bot.sendMessage(chatId, `Foydalanuvchilar soni: ${userSoni}`);
+}
+
+  }else {
+  const currentUser = usersData.find(u => u.chatId === chatId);
+
+  if (currentUser && currentUser.writingFeedback) {
+    usersData.forEach((user) => {
+      if (user.admin) {
+        bot.sendMessage(
+          user.chatId,
+          `📩 *Yangi fikr!* \n\n👤 Yuboruvchi: ${firstName}\n🆔 chatId: ${chatId}\n\n💬 Fikr:\n${text}`,
+          {
+            parse_mode: "Markdown",
+            reply_markup: {
+              inline_keyboard: [
+                [{ text: "Javob berish", callback_data: `reply_${chatId}` }]
+              ]
             }
-          );
-        }
-      });
+          }
+        );
+      }
+    });
 
-      bot.sendMessage(chatId, "✔️ Rahmat! Fikringiz adminga yuborildi.");
+    bot.sendMessage(chatId, "✔️ Rahmat! Fikringiz adminga yuborildi.");
 
-      usersData = usersData.map(u =>
-        u.chatId === chatId ? { ...u, writingFeedback: false } : u
-      );
-    } else {
-      bot.sendMessage(
-        chatId,
-        `⚠️ Kechirasiz, men sizning xabaringizni tushunmadim.\nIltimos, /start tugmasini bosing`,
-        {
-          reply_markup: { keyboard: [[{ text: "Asosiy menyuga qaytish" }]], resize_keyboard: true },
-        }
-      );
-    }
-  } 
-});
+    usersData = usersData.map(u =>
+      u.chatId === chatId ? { ...u, writingFeedback: false } : u
+    );
+  } else {
+    bot.sendMessage(
+      chatId,
+      `⚠️ Kechirasiz, men sizning xabaringizni tushunmadim.\nIltimos, /start tugmasini bosing`,
+      {
+        reply_markup: { keyboard: [[{ text: "Asosiy menyuga qaytish" }]], resize_keyboard: true },
+      }
+    );
+  }
+  }
+  })
+
 
 bot.on("callback_query", (query) => {
   const chatId = query.message.chat.id;
@@ -321,5 +332,4 @@ https://.youtu.be/jwPHq5JxT8E
 
   bot.answerCallbackQuery(query.id);
 });
-
-console.log("Bot ishga tushdi...");
+console.log("Bot ishga tushdi...")
